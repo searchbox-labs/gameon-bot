@@ -7,4 +7,473 @@
 body {
   min-height: 100vh;
   margin: 0;
+  background: #141414;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.launchBotPill {
+  display: inline-flex;
+  min-width: 104px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-right-width: 3px;
+  border-bottom-width: 3px;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font: 700 20px/1 Arial, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.launchBotPill:hover {
+  background: #e9e9e9;
+}
+
+.sidebarPlusButton {
+  position: relative;
+  display: inline-flex;
+  width: 108px;
+  height: 120px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  border-radius: 28px;
+  background: transparent;
+  color: #fff;
+  font: 700 14px/1 Arial, sans-serif;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.sidebarPlusButton:hover {
+  background: #080808;
+}
+
+.sidebarPlusButton:active {
+  background: #080808;
+}
+
+.sidebarPlusLabel {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  left: 0;
+  font-weight: 600;
+  text-align: center;
+}
+
+.sidebarPlusIcon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.popupSearchHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b7b7b7;
+  font: 400 15px/1.4 Arial, sans-serif;
+}
+
+.popupSearchHeading input {
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+}
+
+.popupSearchHeading input::placeholder {
+  color: #b7b7b7;
+  opacity: 1;
+}
+
+.composerAbovePanel {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.popupCategoryRow,
+.popupCategoryTabs {
+  display: flex;
+  align-items: center;
+}
+
+.popupCategoryRow {
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.tokenSearchResults {
+  min-height: 0;
+  flex: 1;
+  margin-top: 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid #222;
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
+}
+
+.tokenSearchResults::-webkit-scrollbar {
+  width: 5px;
+}
+
+.tokenSearchResults::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tokenSearchResults::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #555;
+}
+
+.tokenSearchResult {
+  display: flex;
+  width: 100%;
+  min-height: 62px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 2px;
+  border: 0;
+  border-bottom: 1px solid #1b1b1b;
+  background: transparent;
+  color: #eee;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tokenSearchResult:hover,
+.tokenSearchResult:focus-visible {
+  background: #101010;
+  outline: 0;
+}
+
+.tokenSearchResult img,
+.tokenSearchFallback {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #252525;
+  color: #ddd;
+  object-fit: cover;
+  font: 600 14px/1 Arial, sans-serif;
+}
+
+.tokenSearchResultCopy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  font: 400 13px/1.2 Arial, sans-serif;
+}
+
+.tokenSearchResultCopy strong {
+  overflow: hidden;
+  color: #f2f2f2;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tokenSearchResultCopy > span,
+.tokenSearchResultVenue,
+.tokenSearchEmpty {
+  color: #999;
+  font: 400 12px/1.3 Arial, sans-serif;
+}
+
+.tokenSearchResultVenue {
+  flex: 0 0 auto;
+}
+
+.tokenSearchEmpty {
+  padding: 16px 2px;
+}
+
+.popupCategoryTabs {
+  gap: 0;
+}
+
+.popupCategoryTabs button,
+.popupVenueButton {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 400 13px/1 Arial, sans-serif;
+}
+
+.popupCategoryTabs button {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: #b7b7b7;
+  cursor: pointer;
+}
+
+.popupVenueSelect {
+  position: relative;
+}
+
+.popupVenueMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 3;
+  display: flex;
+  min-width: 150px;
+  flex-direction: column;
+  padding: 5px;
+  border: 1px solid #292929;
+  border-radius: 14px;
+  background: #000;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.popupVenueOptions {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.popupVenueMenu button {
+  width: 100%;
+  min-height: 34px;
+  box-sizing: border-box;
+  flex: 0 0 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #ddd;
+  text-align: left;
+  font: 400 13px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.popupVenueMenu button[aria-checked="true"] {
+  background: #141414;
+  color: #fff;
+}
+
+.popupCategoryTabs button.popupCategoryActive {
+  background: #141414;
+  color: #fff;
+}
+
+.popupVenueButton {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: transparent;
+  color: #b7b7b7;
+  cursor: pointer;
+}
+
+.popupVenueButton.active {
+  background: #141414;
+  color: #fff;
+}
+
+.sidebarCircleButton {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #383838;
+  border-radius: 50%;
+  background: #202020;
+  color: #e5e5e5;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.sidebarCircleButton:hover {
+  border-color: #555;
+  background: #2a2a2a;
+}
+
+.sidebarCircleButton:focus-visible {
+  outline: 2px solid #aaa;
+  outline-offset: 2px;
+}
+
+.sidebarCircleButtonPrimary {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #fff;
+  color: #000;
+}
+
+.sidebarCircleButtonPrimary:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: #e9e9e9;
+}
+
+.launchBotPill:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.promptComposer {
+  display: flex;
+  align-items: center;
+  width: min(600px, calc(100% - 48px));
+  height: 54px;
+  gap: 8px;
+  padding: 0 8px 0 12px;
+  border: 1px solid #292929;
+  border-radius: 999px;
+  background: #000;
+  box-sizing: border-box;
+}
+
+.conversationComposerDock {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  z-index: 20;
+  width: min(600px, calc(100% - 48px));
+  transform: translateX(-50%);
+}
+
+.conversationComposerDock .promptComposer {
+  width: 100%;
+}
+
+.composerAbovePanel {
+  width: 100%;
+  height: 420px;
+  margin-bottom: 10px;
+  border: 1px solid #292929;
+  border-radius: 24px;
+  background: #000;
+  box-sizing: border-box;
+}
+
+.promptComposer {
+  position: relative;
+  z-index: 25;
+}
+
+.promptComposer button:focus-visible {
+  outline: 2px solid #aaa;
+  outline-offset: 2px;
+}
+
+.composerIconButton,
+.composerVoiceButton {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  color: #e5e5e5;
+  cursor: pointer;
+}
+
+.composerIconButton {
+  width: 36px;
+  height: 36px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.composerIconButton:hover {
+  border-color: rgba(255, 255, 255, 0.27);
+  background: rgba(8, 8, 8, 0.88);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 3px 10px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.composerIconButton.active {
+  border-color: rgba(255, 255, 255, 0.27);
+  background: #080808;
+}
+
+.composerIconButton:active {
+  background: rgba(0, 0, 0, 0.96);
+}
+
+.composerInput {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+  white-space: pre;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f5f5f5;
+  font: 400 16px/1.4 Arial, sans-serif;
+  cursor: text;
+  scrollbar-width: none;
+}
+
+.composerInput::-webkit-scrollbar {
+  display: none;
+}
+
+.composerInput[data-empty="true"]::before {
+  color: #aaa;
+  content: attr(data-placeholder);
+  pointer-events: none;
+}
+
+.composerInput::placeholder {
+  color: #aaa;
+  opacity: 1;
+}
+
+.composerVoiceButton {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+}
+
+.composerVoiceButton:hover {
+  background: #e9e9e9;
+}
+
+@media (max-width: 640px) {
+  .conversationComposerDock {
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: calc(100% - 32px);
+  }
+
+  .promptComposer {
+    gap: 4px;
+  }
+
 }

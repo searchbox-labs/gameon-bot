@@ -1,3 +1,9 @@
-export default function Home() {
-  return <main className="min-h-screen bg-[#141414] p-8 text-white">GameOn Bot</main>;
+import BotPicker from "./BotPicker";
+import { readTokenLists } from "@/utility/read-token-lists";
+
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const tokens = await readTokenLists();
+  return <BotPicker tokens={tokens} />;
 }

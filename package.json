@@ -1,0 +1,30 @@
+{
+  "name": "botweb",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/react": "4.0.196",
+    "@tailwindcss/postcss": "^4.3.5",
+    "ai": "7.1.1",
+    "lucide-react": "^1.88.0",
+    "next": "16.5.0",
+    "postcss": "^8.5.34",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^10.16.0",
+    "typescript": "7.0.2"
+  }
+}

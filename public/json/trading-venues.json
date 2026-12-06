@@ -1,0 +1,11 @@
+{
+    "chain": {
+        "hedera": {
+            "01": {
+                "name": "saucerswap v1",
+                "endpoint": "",
+                "availability": true
+            }
+        }
+    }
+}
